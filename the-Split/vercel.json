@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/noaa/:path*", "destination": "https://www.ncei.noaa.gov/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

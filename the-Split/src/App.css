@@ -1,0 +1,602 @@
+/* Colors: navy and amber (opposite each other on the color wheel) */
+:root {
+  --background: hsl(220, 33%, 96%);
+  --white: hsl(0, 0%, 100%);
+  --navy: hsl(220, 60%, 22%);
+  --amber: hsl(35, 90%, 32%);
+  --yellow: hsl(42, 95%, 68%);
+  --text: hsl(220, 40%, 10%);
+  --border: hsl(220, 15%, 50%);
+  --red: hsl(0, 72%, 42%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+
+a {
+  color: var(--amber);
+  font-weight: bold;
+}
+
+/* ---------- Layout ---------- */
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.narrow {
+  max-width: 560px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  background: var(--navy);
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  color: var(--white);
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.nav-link {
+  color: var(--white);
+  text-decoration: none;
+  margin-left: 16px;
+  padding-bottom: 4px;
+}
+
+.nav-link.active {
+  border-bottom: 3px solid var(--yellow);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 10px 24px;
+  border: 2px solid var(--amber);
+  border-radius: 8px;
+  background: var(--amber);
+  color: var(--white);
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.secondary {
+  background: var(--white);
+  color: var(--amber);
+}
+
+.button-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* ---------- Home page ---------- */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* ---------- Event page ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tab {
+  padding: 8px 16px;
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.tab.active {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.title-row h1 {
+  margin: 0;
+}
+
+.event-top {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Stack the bib and chart on small screens */
+@media (max-width: 720px) {
+  .event-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- PR bib ---------- */
+.bib {
+  background: var(--yellow);
+  border: 2px solid var(--text);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.bib p {
+  margin: 0;
+}
+
+.bib-label {
+  font-weight: bold;
+}
+
+.bib-mark {
+  font-size: 48px;
+  font-weight: bold;
+}
+
+/* ---------- Chart ---------- */
+.chart svg {
+  width: 100%;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 3;
+}
+
+.chart-dot {
+  fill: var(--navy);
+}
+
+.pr-dot {
+  fill: var(--yellow);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.chart-value {
+  font-weight: bold;
+}
+
+/* ---------- Results table ---------- */
+.results {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.results th,
+.results td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pr-row {
+  font-weight: bold;
+}
+
+.badge {
+  margin-left: 8px;
+  padding: 0 8px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 4px;
+}
+
+/* ---------- Forms ---------- */
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 16px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  font: inherit;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+}
+
+.hint {
+  margin: 0;
+}
+
+.error {
+  color: var(--red);
+  font-weight: bold;
+  margin: 8px 0 0;
+}
+
+.success {
+  font-weight: bold;
+}
+
+.message {
+  margin: 0 0 16px;
+}
+
+/* ---------- Official links ---------- */
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.link-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ======================================================================
+   Milestone 3: motion and accessibility
+   ====================================================================== */
+
+/* ---------- Accessibility helpers ---------- */
+
+/* Hidden on screen but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: var(--yellow);
+  color: var(--text);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* A clear focus ring on everything you can tab to */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.tab:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* The header is navy, so its links get a yellow ring instead */
+.header a:focus-visible {
+  outline-color: var(--yellow);
+}
+
+main:focus {
+  outline: none;
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+/* Buttons sit side by side, but wrap on narrow phones */
+.button-row {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .nav-link:first-child {
+    margin-left: 0;
+  }
+
+  .title-row {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .bib-mark {
+    font-size: 40px;
+  }
+}
+
+/* ---------- Weather card ---------- */
+.weather-place {
+  margin: 0;
+  font-weight: bold;
+}
+
+.weather-date {
+  margin: 0 0 8px;
+}
+
+.weather-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0 0 8px;
+}
+
+.weather-stats dt {
+  font-size: 14px;
+}
+
+.weather-stats dd {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.source {
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+/* Gray bars shown while the weather loads */
+.skeleton {
+  height: 24px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  background: hsl(220, 20%, 88%);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton.short {
+  width: 60%;
+}
+
+/* ---------- Motion (each one has a job) ---------- */
+
+/* 1. Buttons and tabs react when you point at them, so you know they're clickable */
+.button,
+.tab,
+.nav-link {
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+/* 2. A new page fades in so the change of screen is easy to notice */
+.page > * {
+  animation: fade-in 250ms ease-out;
+}
+
+/* 3. The PR bib pops in, the "you did it" moment of the app */
+.bib {
+  animation: bib-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 4. The chart line draws from left to right, oldest result to newest */
+.chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 900ms ease-out forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bib-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* People who ask their device for less motion get none of the above */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .chart-line {
+    stroke-dashoffset: 0;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
+
+/* Keep dates like "May 2" on one line in the results table */
+.results td:first-child {
+  white-space: nowrap;
+}
+
+/* ---------- Sign in / account in the header ---------- */
+.account {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px;
+  color: var(--white);
+}
+
+.account-name {
+  font-weight: bold;
+}
+
+.nav-button {
+  padding: 4px 12px;
+  border: 2px solid var(--yellow);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nav-button:hover {
+  background: var(--yellow);
+  color: var(--text);
+}
+
+.nav-button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .account {
+    margin-left: 0;
+  }
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+/* "Recorded" (NOAA station) or "Estimate" (weather model) label on the weather card */
+.source-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: bold;
+}
+
+.source-badge.estimate {
+  background: var(--white);
+  color: var(--navy);
+  border: 1px solid var(--navy);
+}
+
+/* ---------- Deleting results ---------- */
+.button.small {
+  padding: 4px 12px;
+  font-size: 14px;
+}
+
+.results .actions {
+  text-align: right;
+}
+
+/* "Deleted ... Undo" message */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  animation: fade-in 200ms ease-out;
+}
+
+.notice p {
+  margin: 0;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .results th,
+  .results td {
+    padding: 8px 4px;
+  }
+}
