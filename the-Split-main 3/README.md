@@ -70,6 +70,6 @@ For Milestone 2, Claude assisted by:
 
 - reviewing the repository against the Milestone 2 rubric and making the fixes in the commit "Fix accessibility and layout issues found in the Milestone 2 review" (target sizes, focus handling, status announcements, chart sizing, PR ties, link validation and design tokens);
 - writing the Milestone 2 design document and the change note, including the flow and wireflow diagrams, the screenshots, the contrast calculations and the automated keyboard checks;
-- writing this acknowledgement.
+- Making pushes and commits to my repo
+- 
 
-The earlier commits, from "Set up Vite React project with React Router" to "Start with no results so athletes enter their own", were also assisted by Claude in earlier sessions.
