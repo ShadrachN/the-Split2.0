@@ -11,7 +11,7 @@ I made Splits for high school and college track-and-field athletes who want an e
 You’ll need [Node.js 18 or newer](https://nodejs.org/). Clone the repo, install the packages, then start the app:
 
 ```sh
-git clone https://github.com/ShadrachN/the-Split-2.git
+git clone https://github.com/ShadrachN/the-Split2.0.git
 cd the-Split-proto
 npm install
 npm run dev
