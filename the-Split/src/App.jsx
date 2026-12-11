@@ -40,7 +40,7 @@ function loadUser() {
 }
 
 // Each account gets its own saved lists. Guests use the plain keys.
-// "jordan@example.com" -> "splits-results:jordan@example.com"
+// "Shadrach@example.com" -> "splits-results:Shadrach@example.com"
 function storageKey(list, user) {
   if (!user) return 'splits-' + list
   return 'splits-' + list + ':' + user.email
